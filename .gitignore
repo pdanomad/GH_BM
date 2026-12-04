@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.aistudio/
+public/assets/aistudio/
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+server.js

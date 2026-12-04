@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "Building": {
+      "title": "Building",
+      "description": "A commercial building managed by the landlord.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique building ID matching document ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "name": {
+          "type": "string",
+          "description": "Commercial building name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "description": "Building street address",
+          "maxLength": 200
+        },
+        "totalFloors": {
+          "type": "integer",
+          "description": "Number of above-ground floors"
+        },
+        "basementFloors": {
+          "type": "integer",
+          "description": "Number of basement floors"
+        },
+        "memo": {
+          "type": "string",
+          "description": "Building management notes",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "address",
+        "totalFloors",
+        "basementFloors",
+        "memo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Unit": {
+      "title": "Unit",
+      "description": "A commercial retail/office unit inside a building with lease and payment details.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique unit ID matching document ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buildingId": {
+          "type": "string",
+          "description": "Parent building document ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "unitNumber": {
+          "type": "string",
+          "description": "Unit number or space label (e.g., 101호, 옥상 통신안테나, 외벽 LED 전광판)",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "floor": {
+          "type": "integer",
+          "description": "Floor number (-20 to 100 for regular floors, 901=facility/other, 902=exterior wall, 903=rooftop)"
+        },
+        "spaceType": {
+          "type": "string",
+          "enum": ["unit", "rooftop", "exterior", "facility"],
+          "description": "Category of leasable space (unit=regular room, rooftop=rooftop antenna/billboard, exterior=exterior wall LED/signage, facility=parking/storage/kiosk/other)"
+        },
+        "areaPyeong": {
+          "type": "number",
+          "description": "Exclusive area in pyeong"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["occupied", "vacant"],
+          "description": "Current lease status"
+        },
+        "tenantName": {
+          "type": "string",
+          "description": "Tenant representative name",
+          "maxLength": 60
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Commercial store/company name",
+          "maxLength": 80
+        },
+        "businessType": {
+          "type": "string",
+          "description": "Business category (e.g., 카페, 의원, 사무실)",
+          "maxLength": 40
+        },
+        "tenantPhone": {
+          "type": "string",
+          "description": "Tenant phone number",
+          "maxLength": 30
+        },
+        "deposit": {
+          "type": "number",
+          "description": "Security deposit in KRW"
+        },
+        "monthlyRent": {
+          "type": "number",
+          "description": "Rent amount per billing cycle in KRW (monthly or annual)"
+        },
+        "rentCycle": {
+          "type": "string",
+          "enum": ["monthly", "yearly"],
+          "description": "Rent billing cycle (monthly or yearly)"
+        },
+        "maintenanceFee": {
+          "type": "number",
+          "description": "Monthly maintenance fee in KRW"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "unpaid", "na"],
+          "description": "Current cycle rent collection status"
+        },
+        "paymentMonth": {
+          "type": "integer",
+          "description": "Annual rent due month (1-12) when rentCycle is yearly"
+        },
+        "paymentDay": {
+          "type": "integer",
+          "description": "Rent due day of month (1-31)"
+        },
+        "leaseStart": {
+          "type": "string",
+          "description": "Lease start date YYYY-MM-DD or empty string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "leaseEnd": {
+          "type": "string",
+          "description": "Lease end date YYYY-MM-DD or empty string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional lease notes",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "buildingId",
+        "ownerId",
+        "unitNumber",
+        "floor",
+        "areaPyeong",
+        "status",
+        "tenantName",
+        "businessName",
+        "businessType",
+        "tenantPhone",
+        "deposit",
+        "monthlyRent",
+        "maintenanceFee",
+        "paymentStatus",
+        "paymentDay",
+        "leaseStart",
+        "leaseEnd",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/buildings/{buildingId}": {
+      "schema": { "$ref": "#/entities/Building" },
+      "description": "Commercial buildings owned and managed by authenticated users."
+    },
+    "/buildings/{buildingId}/units/{unitId}": {
+      "schema": { "$ref": "#/entities/Unit" },
+      "description": "Units and lease contracts belonging to a specific building."
+    }
+  }
+}

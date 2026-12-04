@@ -1,0 +1,6 @@
+{
+  "name": "빌딩노트",
+  "description": "여러 상가 건물의 층별·호실별 임대 현황, 보증금·월세, 수납 및 만기 일정을 한눈에 관리하는 상가 건물 임대 관리 대시보드",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

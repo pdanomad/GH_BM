@@ -1,0 +1,215 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function getBuilding(buildingId) {
+      return get(/databases/$(database)/documents/buildings/$(buildingId));
+    }
+
+    function isBuildingOwner(buildingId) {
+      return isSignedIn()
+        && isValidId(buildingId)
+        && exists(/databases/$(database)/documents/buildings/$(buildingId))
+        && getBuilding(buildingId).data.ownerId == request.auth.uid;
+    }
+
+    // Building Validation Blueprint
+    function isValidBuilding(data) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'name', 'address', 'totalFloors',
+          'basementFloors', 'memo', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'address', 'totalFloors',
+          'basementFloors', 'memo', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.address is string
+        && data.address.size() <= 200
+        && data.totalFloors is int
+        && data.totalFloors >= 1
+        && data.totalFloors <= 100
+        && data.basementFloors is int
+        && data.basementFloors >= 0
+        && data.basementFloors <= 20
+        && data.memo is string
+        && data.memo.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidBuildingCreate(data, buildingId) {
+      return isValidBuilding(data)
+        && data.id == buildingId
+        && data.createdAt == request.time;
+    }
+
+    // Unit Validation Blueprint
+    function isValidUnit(data) {
+      return data.keys().hasAll([
+          'id', 'buildingId', 'ownerId', 'unitNumber', 'floor', 'areaPyeong',
+          'status', 'tenantName', 'businessName', 'businessType', 'tenantPhone',
+          'deposit', 'monthlyRent', 'maintenanceFee', 'paymentStatus',
+          'paymentDay', 'leaseStart', 'leaseEnd', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'buildingId', 'ownerId', 'unitNumber', 'floor', 'spaceType', 'areaPyeong',
+          'status', 'tenantName', 'businessName', 'businessType', 'tenantPhone',
+          'deposit', 'monthlyRent', 'rentCycle', 'maintenanceFee', 'paymentStatus',
+          'paymentMonth', 'paymentDay', 'leaseStart', 'leaseEnd', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.buildingId)
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.unitNumber is string
+        && data.unitNumber.size() >= 1
+        && data.unitNumber.size() <= 30
+        && data.floor is int
+        && ((data.floor >= -20 && data.floor <= 100) || data.floor in [901, 902, 903])
+        && (!('spaceType' in data) || data.spaceType in ['unit', 'rooftop', 'exterior', 'facility'])
+        && data.areaPyeong is number
+        && data.areaPyeong >= 0
+        && data.areaPyeong <= 10000
+        && data.status in ['occupied', 'vacant']
+        && data.tenantName is string
+        && data.tenantName.size() <= 60
+        && data.businessName is string
+        && data.businessName.size() <= 80
+        && data.businessType is string
+        && data.businessType.size() <= 40
+        && data.tenantPhone is string
+        && data.tenantPhone.size() <= 30
+        && data.deposit is number
+        && data.deposit >= 0
+        && data.deposit <= 100000000000
+        && data.monthlyRent is number
+        && data.monthlyRent >= 0
+        && data.monthlyRent <= 1000000000
+        && (!('rentCycle' in data) || data.rentCycle in ['monthly', 'yearly'])
+        && data.maintenanceFee is number
+        && data.maintenanceFee >= 0
+        && data.maintenanceFee <= 1000000000
+        && data.paymentStatus in ['paid', 'unpaid', 'na']
+        && (!('paymentMonth' in data) || (data.paymentMonth is int && data.paymentMonth >= 1 && data.paymentMonth <= 12))
+        && data.paymentDay is int
+        && data.paymentDay >= 1
+        && data.paymentDay <= 31
+        && data.leaseStart is string
+        && data.leaseStart.size() <= 10
+        && (data.leaseStart == '' || data.leaseStart.matches('^\\d{4}-\\d{2}-\\d{2}$'))
+        && data.leaseEnd is string
+        && data.leaseEnd.size() <= 10
+        && (data.leaseEnd == '' || data.leaseEnd.matches('^\\d{4}-\\d{2}-\\d{2}$'))
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidUnitCreate(data, buildingId, unitId) {
+      return isValidUnit(data)
+        && data.id == unitId
+        && data.buildingId == buildingId
+        && data.createdAt == request.time;
+    }
+
+    // Buildings Collection
+    match /buildings/{buildingId} {
+      allow get: if isSignedIn() && isValidId(buildingId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(buildingId)
+        && isValidBuildingCreate(incoming(), buildingId);
+      allow update: if isVerifiedUser()
+        && isValidId(buildingId)
+        && isValidBuilding(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'address', 'totalFloors', 'basementFloors', 'memo', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(buildingId)
+        && existing().ownerId == request.auth.uid;
+
+      // Units Subcollection (Master Gate Relational Sync)
+      match /units/{unitId} {
+        allow get: if isSignedIn()
+          && isValidId(buildingId)
+          && isValidId(unitId)
+          && existing().ownerId == request.auth.uid
+          && getBuilding(buildingId).data.ownerId == request.auth.uid;
+        allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(buildingId)
+          && isValidId(unitId)
+          && isValidUnitCreate(incoming(), buildingId, unitId)
+          && isBuildingOwner(buildingId);
+        allow update: if isVerifiedUser()
+          && isValidId(buildingId)
+          && isValidId(unitId)
+          && isValidUnit(incoming())
+          && existing().ownerId == request.auth.uid
+          && isBuildingOwner(buildingId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().buildingId == existing().buildingId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && (
+            // Action: Quick rent collection status toggle
+            incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'updatedAt'])
+            ||
+            // Action: Full unit / lease update
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'unitNumber', 'floor', 'spaceType', 'areaPyeong', 'status',
+              'tenantName', 'businessName', 'businessType', 'tenantPhone',
+              'deposit', 'monthlyRent', 'rentCycle', 'maintenanceFee', 'paymentStatus',
+              'paymentMonth', 'paymentDay', 'leaseStart', 'leaseEnd', 'notes', 'updatedAt'
+            ])
+          );
+        allow delete: if isVerifiedUser()
+          && isValidId(buildingId)
+          && isValidId(unitId)
+          && existing().ownerId == request.auth.uid
+          && isBuildingOwner(buildingId);
+      }
+    }
+  }
+}
