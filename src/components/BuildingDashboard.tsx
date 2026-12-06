@@ -453,7 +453,7 @@ export function BuildingDashboard({
                       </button>
                     </div>
 
-                    <div className="flex-1 p-3 sm:p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 min-[1440px]:grid-cols-4 gap-3">
+                    <div className="flex-1 p-2.5 sm:p-3.5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 min-[1440px]:grid-cols-4 gap-2 sm:gap-3">
                       {floorUnits.map((unit) => {
                         const spaceType = resolveUnitSpaceType(unit);
                         const isSpecial = spaceType !== 'unit';
