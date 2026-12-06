@@ -56,7 +56,7 @@ async function commitOfflineSafe(
   operationType: OperationType
 ): Promise<void> {
   const isOffline = typeof navigator !== 'undefined' && !navigator.onLine;
-  const timeoutMs = isOffline ? 120 : 2000;
+  const timeoutMs = isOffline ? 80 : 900;
 
   let settled = false;
   const guardedWrite = writePromise.then(
@@ -88,7 +88,7 @@ async function commitOfflineSafe(
   }
 }
 
-function generateSafeId(prefix: string): string {
+export function generateSafeId(prefix: string): string {
   const randomPart =
     typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
@@ -113,7 +113,7 @@ function sanitizeDate(val: string): string {
   return BLUEPRINT_LIMITS.DATE_PATTERN.test(trimmed) ? trimmed : '';
 }
 
-function sanitizeBuildingPayload(input: BuildingFormInput) {
+export function sanitizeBuildingPayload(input: BuildingFormInput) {
   const name = input.name.trim().slice(0, BLUEPRINT_LIMITS.BUILDING_NAME_MAX);
   if (!name) {
     throw new Error('건물명을 입력해 주세요.');
@@ -154,7 +154,7 @@ function sanitizeRentCycle(rawCycle: unknown): RentCycle {
   return rawCycle === 'yearly' ? 'yearly' : 'monthly';
 }
 
-function sanitizeUnitPayload(input: UnitFormInput) {
+export function sanitizeUnitPayload(input: UnitFormInput) {
   const unitNumber = input.unitNumber.trim().slice(0, BLUEPRINT_LIMITS.UNIT_NUMBER_MAX);
   if (!unitNumber) {
     throw new Error('호실명 또는 공간명을 입력해 주세요.');
@@ -360,10 +360,17 @@ export async function deleteBuildingWithUnits(
   const unitsPath = `buildings/${buildingId}/units`;
   try {
     const unitsQuery = query(collection(db, unitsPath), where('ownerId', '==', ownerId));
-    const snapshot =
-      typeof navigator !== 'undefined' && !navigator.onLine
-        ? await getDocsFromCache(unitsQuery)
-        : await getDocs(unitsQuery);
+    let snapshot;
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      snapshot = await getDocsFromCache(unitsQuery);
+    } else {
+      snapshot = await Promise.race([
+        getDocs(unitsQuery),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('network_timeout')), 1500)
+        ),
+      ]).catch(() => getDocsFromCache(unitsQuery));
+    }
     const docs = snapshot.docs;
 
     for (let i = 0; i < docs.length; i += 400) {

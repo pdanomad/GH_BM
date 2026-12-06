@@ -50,7 +50,7 @@ export function PortfolioOverview({
 
   if (buildings.length === 0) {
     return (
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-12 text-center max-w-2xl mx-auto my-8 space-y-5">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-6 sm:p-12 text-center max-w-2xl mx-auto my-3 sm:my-8 space-y-5">
         <div className="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center mx-auto">
           <Building2 className="w-6 h-6 text-slate-700 dark:text-slate-300" />
         </div>
@@ -59,15 +59,15 @@ export function PortfolioOverview({
             아직 등록된 상가 건물이 없습니다
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-md mx-auto">
-            관리할 건물명을 추가하면 왼쪽 건물별 관리 메뉴에 등록되며, 각 건물마다 층별 호실 배치도와
+            관리할 건물명을 추가하면 건물별 관리 메뉴에 등록되며, 각 건물마다 층별 호실 배치도와
             임대 현황 대시보드를 바로 사용할 수 있습니다.
           </p>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-2">
           <button
             type="button"
             onClick={onOpenAddBuilding}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] text-sm font-semibold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>첫 건물 추가하기</span>
@@ -76,7 +76,7 @@ export function PortfolioOverview({
             type="button"
             disabled={seeding}
             onClick={onSeedSample}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-slate-500 dark:text-slate-400" />
             <span>{seeding ? '예시 데이터 생성 중...' : '예시 상가 건물 2곳 불러오기'}</span>
@@ -142,36 +142,36 @@ export function PortfolioOverview({
 
   return (
     <div className="space-y-6">
-      {/* Portfolio KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.95fr)_minmax(0,0.95fr)] gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 2xl:p-5 flex flex-col">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">전체 임대율 · 관리 공간</p>
-          <div className="mt-2">
-            <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+      {/* Portfolio KPI Strip (2-col compact on phones) */}
+      <div className="grid grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.95fr)_minmax(0,0.95fr)] gap-3 sm:gap-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 sm:p-4 2xl:p-5 flex flex-col">
+          <p className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">전체 임대율 · 공간</p>
+          <div className="mt-1.5 sm:mt-2">
+            <span className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
               {occupancyRate}%
             </span>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+            <p className="mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 tabular-nums leading-snug">
               {totalOccupied} / {totalUnits}
               {totalSpecialUnits > 0 ? `개 (특수 ${totalSpecialUnits})` : '호'} ({buildings.length}개 건물)
             </p>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 2xl:p-5 flex flex-col">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">보증금 합계</p>
-          <div className="mt-2">
-            <span className="text-xl font-bold text-slate-900 dark:text-slate-100 font-mono-tabular whitespace-nowrap">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 sm:p-4 2xl:p-5 flex flex-col">
+          <p className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">보증금 합계</p>
+          <div className="mt-1.5 sm:mt-2">
+            <span className="text-base sm:text-xl font-bold text-slate-900 dark:text-slate-100 font-mono-tabular break-all sm:break-normal">
               {formatKRW(totalDeposit)}
             </span>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+            <p className="mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               임대중 {totalOccupied}
               {totalSpecialUnits > 0 ? '개' : '호'} 기준
             </p>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 2xl:p-5 flex flex-col">
-          <div className="flex items-center justify-between gap-2">
+        <div className="col-span-2 xl:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 sm:p-4 2xl:p-5 flex flex-col">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
               월세 + 관리비 합계
             </p>
@@ -193,7 +193,7 @@ export function PortfolioOverview({
                 </span>
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-mono-tabular leading-relaxed">
               월세 {formatKRW(totalMonthlyRent)} · 관리비 {formatKRW(totalMaintenanceFee)} · 부가세 {formatKRW(monthlyVat)}
             </p>
             {totalYearlyUnits > 0 && (
@@ -204,11 +204,11 @@ export function PortfolioOverview({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 2xl:p-5 flex flex-col">
+        <div className="col-span-2 sm:col-span-2 xl:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 sm:p-4 2xl:p-5 flex sm:flex-col items-center sm:items-stretch justify-between gap-2">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">확인 필요 (미납 · 만기임박)</p>
-          <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 tabular-nums">
+          <div className="sm:mt-2 flex flex-wrap items-baseline justify-end sm:justify-start gap-x-3 gap-y-1 tabular-nums">
             <span
-              className={`text-2xl font-bold whitespace-nowrap ${
+              className={`text-lg sm:text-2xl font-bold whitespace-nowrap ${
                 totalUnpaid > 0
                   ? 'text-red-600 dark:text-red-400'
                   : 'text-slate-900 dark:text-slate-100'
@@ -216,7 +216,7 @@ export function PortfolioOverview({
             >
               미납 {totalUnpaid}건
             </span>
-            <span className="text-sm font-medium text-amber-700 dark:text-amber-400 whitespace-nowrap">
+            <span className="text-xs sm:text-sm font-medium text-amber-700 dark:text-amber-400 whitespace-nowrap">
               만기임박 {totalExpiring}건
             </span>
           </div>
@@ -225,17 +225,17 @@ export function PortfolioOverview({
 
       {/* Building-by-Building Summary Table */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
-          <div>
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">건물별 임대 현황 요약</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate sm:whitespace-normal">
               건물을 선택하면 층별 호실 배치도와 상세 임대 대장으로 이동합니다.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenAddBuilding}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 min-h-[36px] sm:min-h-0 sm:py-1.5 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>건물 추가</span>
@@ -498,7 +498,7 @@ export function PortfolioOverview({
                         <button
                           type="button"
                           onClick={() => onTogglePayment(building.id, unit.id, 'paid')}
-                          className="px-2.5 py-1.5 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors shrink-0 cursor-pointer"
+                          className="px-3 min-h-[38px] sm:min-h-0 sm:py-1.5 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors shrink-0 cursor-pointer"
                         >
                           완납 처리
                         </button>
@@ -506,7 +506,7 @@ export function PortfolioOverview({
                         <button
                           type="button"
                           onClick={() => onSelectBuilding(building.id)}
-                          className="px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+                          className="px-3 min-h-[38px] sm:min-h-0 sm:py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
                         >
                           건물 보기
                         </button>

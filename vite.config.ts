@@ -59,10 +59,23 @@ export default defineConfig(() => {
           clientsClaim: true,
           skipWaiting: true,
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,webmanifest}'],
           globIgnores: ['**/assets/aistudio/**'],
+          navigateFallback: `${basePath}index.html`,
           navigateFallbackDenylist: [/^\/__/],
           runtimeCaching: [
+            {
+              urlPattern: ({ sameOrigin, request }) =>
+                sameOrigin && (request.destination === 'image' || request.destination === 'manifest'),
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'app-static-assets',
+                expiration: {
+                  maxEntries: 30,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',

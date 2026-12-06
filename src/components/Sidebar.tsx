@@ -27,6 +27,7 @@ interface SidebarProps {
   onToggleTheme: () => void;
   userEmail: string;
   userName: string;
+  isLocalMode?: boolean;
   onSignOut: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
@@ -45,6 +46,7 @@ export function Sidebar({
   onToggleTheme,
   userEmail,
   userName,
+  isLocalMode = false,
   onSignOut,
   mobileOpen,
   onCloseMobile,
@@ -244,15 +246,17 @@ export function Sidebar({
       <div className="border-t border-slate-200 dark:border-slate-800 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-2">
         <div className="min-w-0 flex-1 px-1">
           <p className="text-xs font-medium text-slate-900 dark:text-slate-100 truncate">
-            {userName || '임대인 계정'}
+            {isLocalMode ? '로컬 오프라인 모드' : userName || '임대인 계정'}
           </p>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{userEmail}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            {isLocalMode ? '이 기기에 저장됨 · 로그인하여 동기화' : userEmail}
+          </p>
         </div>
         <button
           type="button"
           onClick={onSignOut}
-          title="로그아웃"
-          aria-label="로그아웃"
+          title={isLocalMode ? 'Google 로그인 화면으로' : '로그아웃'}
+          aria-label={isLocalMode ? 'Google 로그인 화면으로' : '로그아웃'}
           className="min-h-[40px] min-w-[40px] flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors shrink-0 cursor-pointer"
         >
           <LogOut className="w-4 h-4" />

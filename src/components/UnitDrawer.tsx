@@ -438,7 +438,7 @@ export function UnitDrawer({
               <button
                 type="button"
                 onClick={() => onCopyUnit(editingUnit)}
-                className="inline-flex items-center gap-1 px-2.5 min-h-[36px] sm:min-h-0 sm:py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-md transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 min-h-[38px] sm:min-h-0 sm:py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>{isSpecialSpace ? '공간 복사' : '호실 복사'}</span>
@@ -728,7 +728,7 @@ export function UnitDrawer({
                 <button
                   type="button"
                   onClick={() => setRentCycle('monthly')}
-                  className={`py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
+                  className={`min-h-[38px] sm:min-h-0 sm:py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
                     rentCycle === 'monthly'
                       ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -739,7 +739,7 @@ export function UnitDrawer({
                 <button
                   type="button"
                   onClick={() => setRentCycle('yearly')}
-                  className={`py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
+                  className={`min-h-[38px] sm:min-h-0 sm:py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
                     rentCycle === 'yearly'
                       ? 'bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-300 shadow-sm'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -802,7 +802,7 @@ export function UnitDrawer({
                       <button
                         type="button"
                         onClick={() => setPaymentStatus('paid')}
-                        className={`py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
+                        className={`min-h-[38px] sm:min-h-0 sm:py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
                           paymentStatus === 'paid'
                             ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm'
                             : 'text-slate-600 dark:text-slate-400'
@@ -813,7 +813,7 @@ export function UnitDrawer({
                       <button
                         type="button"
                         onClick={() => setPaymentStatus('unpaid')}
-                        className={`py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
+                        className={`min-h-[38px] sm:min-h-0 sm:py-1.5 text-xs font-medium rounded transition-colors cursor-pointer ${
                           paymentStatus === 'unpaid'
                             ? 'bg-white dark:bg-slate-900 text-red-600 dark:text-red-400 shadow-sm'
                             : 'text-slate-600 dark:text-slate-400'
@@ -877,7 +877,7 @@ export function UnitDrawer({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <label htmlFor="unit-start" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       계약 시작일
                     </label>
@@ -886,10 +886,10 @@ export function UnitDrawer({
                       type="date"
                       value={leaseStart}
                       onChange={(e) => setLeaseStart(e.target.value)}
-                      className="w-full px-3 py-2 text-base sm:text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-md tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-300"
+                      className="w-full min-w-0 px-3 py-2 text-base sm:text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-md tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-300"
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label htmlFor="unit-end" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       계약 종료일
                     </label>
@@ -898,7 +898,7 @@ export function UnitDrawer({
                       type="date"
                       value={leaseEnd}
                       onChange={(e) => setLeaseEnd(e.target.value)}
-                      className="w-full px-3 py-2 text-base sm:text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-md tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-300"
+                      className="w-full min-w-0 px-3 py-2 text-base sm:text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-md tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-300"
                     />
                   </div>
                 </div>

@@ -9,9 +9,10 @@ interface AuthGateProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   isOnline?: boolean;
+  onEnterLocalMode: () => void;
 }
 
-export function AuthGate({ theme, onToggleTheme, isOnline = true }: AuthGateProps) {
+export function AuthGate({ theme, onToggleTheme, isOnline = true, onEnterLocalMode }: AuthGateProps) {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -87,17 +88,28 @@ export function AuthGate({ theme, onToggleTheme, isOnline = true }: AuthGateProp
             </p>
 
             <div className="pt-2 space-y-3">
-              <button
-                type="button"
-                onClick={handleGoogleSignIn}
-                disabled={loading}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 min-h-[48px] text-sm font-semibold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white disabled:opacity-50 transition-colors cursor-pointer"
-              >
-                <span>{loading ? '계정 연결 중...' : 'Google 계정으로 로그인'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleGoogleSignIn}
+                  disabled={loading}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 min-h-[48px] text-sm font-semibold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white disabled:opacity-50 transition-colors cursor-pointer"
+                >
+                  <span>{loading ? '계정 연결 중...' : 'Google 계정으로 로그인'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onEnterLocalMode}
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-4 min-h-[48px] text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                >
+                  {isOnline ? '로그인 없이 이 기기에서 바로 쓰기' : '오프라인 · 이 기기에서 바로 시작'}
+                </button>
+              </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                PC와 핸드폰에서 같은 Google 계정으로 로그인하면 실시간으로 자동 동기화됩니다.
+                {isOnline
+                  ? 'PC와 핸드폰에서 같은 Google 계정으로 로그인하면 실시간으로 자동 동기화됩니다.'
+                  : '현재 오프라인 상태입니다. 이 기기에 바로 저장하고, 나중에 온라인에서 Google 계정과 합칠 수 있습니다.'}
               </p>
               {errorMsg && (
                 <p className="text-sm text-red-600 dark:text-red-400" role="alert">
